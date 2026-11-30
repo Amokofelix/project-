@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records Table</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 180px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Results table</h2>
+
+    <!-- Input fields -->
+    <input type="text" id="name" placeholder="Student Name">
+
+    <input type="text" id="admission" placeholder="Admission Number">
+
+    <input type="text" id="course" placeholder="Course">
+
+    <input type="number" id="marks" placeholder="Marks">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <!-- Student table -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Admission Number</th>
+                <th>Course</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable">
+            <tr>
+                <td>1</td>
+                <td>Felix</td>
+                <td>EB38089/20</td>
+                <td>Computer Science</td>
+                <td>85</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Mary</td>
+                <td>EB38089/20</td>
+                <td>Information Technology</td>
+                <td>90</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Kevin</td>
+                <td>EB3/8489/20</td>
+                <td>Python Programming</td>
+                <td>90</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Colloh</td>
+                <td>ENM5/54545/25</td>
+                <td>Artificial Intelligence</td>
+                <td>70</td>
+
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Mbuta</td>
+                <td>ENM5/54545/25</td>
+                <td>Machine Learning</td>
+                <td>80</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Okoko</td>
+                <td>ENM5/54545/25</td>
+                <td>Data Science</td>
+                <td>75</td>
+            </tr>
+                
+        </tbody>
+    </table>
+
+    <script>
+
+        let studentID = 3;
+
+        function addStudent() {
+
+            // Get input values
+            let name = document.getElementById("name").value;
+            let admission = document.getElementById("admission").value;
+            let course = document.getElementById("course").value;
+            let marks = document.getElementById("marks").value;
+
+            // Check empty fields
+            if (name === "" || admission === "" ||
+                course === "" || marks === "") {
+
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            // Get table
+            let table = document.getElementById("studentTable");
+
+            // Create a new row
+            let row = table.insertRow();
+
+            row.insertCell(0).textContent = studentID++;
+            row.insertCell(1).textContent = name;
+            row.insertCell(2).textContent = admission;
+            row.insertCell(3).textContent = course;
+            row.insertCell(4).textContent = marks;
+
+            // Clear input fields
+            document.getElementById("name").value = "";
+            document.getElementById("admission").value = "";
+            document.getElementById("course").value = "";
+            document.getElementById("marks").value = "";
+
+        }
+
+    </script>
+
+</body>
+</html>

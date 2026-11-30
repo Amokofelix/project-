@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amoko Felix | Portfolio</title>
+
+<style>
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+    transition: 0.3s;
+}
+
+/* HEADER */
+header {
+    background: #0d47a1;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 42px;
+}
+
+header p {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+#darkModeBtn {
+    padding: 10px 18px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 5px;
+    background: #ffcc00;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* NAVIGATION */
+nav {
+    background: #08306b;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffcc00;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #0d47a1;
+    margin-bottom: 20px;
+}
+
+/* SKILLS */
+ul {
+    list-style: none;
+}
+
+ul li {
+    background: #e3f2fd;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+/* PROJECTS */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.project-card h3 {
+    color: #1565c0;
+    margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    background: #1565c0;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #0b3c91;
+}
+
+/* CONTACT FORM */
+form {
+    margin-top: 25px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* FOOTER */
+footer {
+    background: #0d47a1;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* BACK TO TOP */
+#topBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1565c0;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* DARK MODE */
+body.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+.dark-mode .card,
+.dark-mode .project-card {
+    background: #222;
+    color: white;
+}
+
+.dark-mode h2,
+.dark-mode .project-card h3 {
+    color: #64b5f6;
+}
+
+.dark-mode ul li {
+    background: #333;
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode textarea {
+    background: #333;
+    color: white;
+    border: 1px solid #777;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media(max-width: 600px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .container {
+        width: 94%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <h1>Amoko Felix</h1>
+
+    <p id="typing"></p>
+
+    <button id="darkModeBtn" onclick="toggleDarkMode()">
+        🌙 Dark Mode
+    </button>
+
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <div class="card">
+
+            <h2>About Me</h2>
+
+            <p>
+                Hello! My name is <strong>Amoko Felix</strong>.
+                I have completed my degree in Computer Science
+                and I am passionate about technology, software
+                development and solving real-world problems
+                using programming.
+            </p>
+
+            <p style="margin-top:15px;">
+                I enjoy building websites, developing applications,
+                learning new technologies and improving my
+                programming skills every day.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+
+        <div class="card">
+
+            <h2>My Skills</h2>
+
+            <ul>
+                <li>Python Programming</li>
+                <li>HTML, CSS and JavaScript</li>
+                <li>Database Management (MySQL)</li>
+                <li>Web Development</li>
+                <li>Cybersecurity Basics</li>
+                <li>Problem Solving and Algorithms</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="projects">
+
+            <div class="project-card">
+
+                <h3>Student Management System</h3>
+
+                <p>
+                    A desktop application developed using
+                    Python and MySQL for managing student
+                    records and reports.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Portfolio Website</h3>
+
+                <p>
+                    A responsive personal portfolio website
+                    created using HTML, CSS and JavaScript.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Expense Tracker</h3>
+
+                <p>
+                    A budgeting application that helps users
+                    track income and expenses effectively.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+
+        <div class="card">
+
+            <h2>Education</h2>
+
+            <h3>Bachelor Degree in Computer Science</h3>
+
+            <p>Completed Successfully</p>
+
+            <p style="margin-top:10px;">
+                Specialized in software engineering, databases,
+                networking and web technologies.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+        <div class="card">
+
+            <h2>Contact Me</h2>
+
+            <p><strong>Email:</strong> felixamoko@gmail.com</p>
+
+            <p><strong>Phone:</strong> +254 768790912</p>
+
+            <p><strong>Location:</strong> Nairobi, Kenya</p>
+
+            <form id="contactForm">
+
+                <h3>Send Me a Message</h3>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    placeholder="Write your message"
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn">
+                    Submit Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © <span id="year"></span>
+        Amoko Felix | All Rights Reserved
+    </p>
+
+    <p>Twitter | Facebook | WhatsApp</p>
+
+</footer>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="topBtn" onclick="scrollToTop()">
+    ↑ Top
+</button>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+// 1. WELCOME MESSAGE
+window.addEventListener("load", function() {
+
+    alert("Welcome to Amoko Felix's Portfolio Website!");
+
+});
+
+
+// 2. DARK MODE
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark-mode");
+
+    const button = document.getElementById("darkModeBtn");
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        button.textContent = "☀️ Light Mode";
+
+    } else {
+
+        button.textContent = "🌙 Dark Mode";
+
+    }
+
+}
+
+
+// 3. AUTOMATIC FOOTER YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// 4. TYPING ANIMATION
+const titles = [
+    "Computer Science Graduate",
+    "Software Developer",
+    "Web Developer",
+    "Tech Enthusiast"
+];
+
+let titleIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const element = document.getElementById("typing");
+
+    const currentTitle = titles[titleIndex];
+
+    if (!deleting) {
+
+        element.textContent =
+            currentTitle.substring(0, characterIndex + 1);
+
+        characterIndex++;
+
+        if (characterIndex === currentTitle.length) {
+
+            deleting = true;
+
+            setTimeout(typeEffect, 1500);
+
+            return;
+
+        }
+
+    } else {
+
+        element.textContent =
+            currentTitle.substring(0, characterIndex - 1);
+
+        characterIndex--;
+
+        if (characterIndex === 0) {
+
+            deleting = false;
+
+            titleIndex = (titleIndex + 1) % titles.length;
+
+        }
+
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+
+}
+
+typeEffect();
+
+
+// 5. CONTACT FORM VALIDATION
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const message = document.getElementById("message").value.trim();
+
+    if (name === "" || email === "" || message === "") {
+
+        alert("Please fill in all fields.");
+
+        return;
+
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+
+        alert("Please enter a valid email address.");
+
+        return;
+
+    }
+
+    alert("Thank you " + name +
+          "! Your message has been validated successfully.");
+
+    document.getElementById("contactForm").reset();
+
+});
+
+
+// 6. SCROLL TO TOP
+function scrollToTop() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

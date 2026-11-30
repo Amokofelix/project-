@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Menu</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+
+        .container {
+            width: 300px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 15px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Select Your Course</h2>
+
+        <label for="course">Choose a course:</label>
+
+        <select id="course">
+            <option value="">-- Select Course --</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Mobile App Developer">Mobile App Developer</option>
+            <option value="Game Development">Game Development</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Blockchain">Blockchain</option>
+            <option value="DevOps">DevOps</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="Big Data">Big Data</option>
+            <option value="Internet of Things (IoT)">Internet of Things (IoT)</option>
+            <option value="Robotics">Robotics</option>
+            <option value="Augmented Reality (AR)">Augmented Reality (AR)</option>
+            <option value="Virtual Reality (VR)">Virtual Reality (VR)</option>
+            <option value="Quantum Computing">Quantum Computing</option>
+            <option value="Natural Language Processing (NLP)">Natural Language Processing (NLP)</option>
+            <option value="Computer Vision">Computer Vision</option>
+            <option value="Software Testing">Software Testing</option>
+            <option value="Database Management">Database Management</option>
+            <option value="Networking">Networking</option>
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Programming Languages">Programming Languages</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Cloud Architecture">Cloud Architecture</option>
+            <option value="IT Project Management">IT Project Management</option>
+            <option value="Agile Methodologies">Agile Methodologies</option>
+            <option value="Scrum">Scrum</option>
+            <option value="Kanban">Kanban</option>
+            <option value="IT Security">IT Security</option>
+            <option value="Data Privacy">Data Privacy</option>
+            <option value="Ethical Hacking">Ethical Hacking</option>
+            <option value="Penetration Testing">Penetration Testing</option>
+            <option value="Cloud Security">Cloud Security</option>
+            <option value="Network Security">Network Security</option>
+            <option value="Mobile Security">Mobile Security</option>
+            <option value="Application Security">Application Security</option>
+            <option value="Information Security">Information Security</option>
+            <option value="Security Auditing">Security Auditing</option>
+            <option value="Security Compliance">Security Compliance</option>
+            <option value="Security Policies">Security Policies</option>
+            <option value="Security Awareness">Security Awareness</option>
+            <option value="Security Operations">Security Operations</option>
+        </select>
+
+        <button onclick="showCourse()">Submit</button>
+
+        <p id="result"></p>
+
+    </div>
+     <script>
+        function showCourse() {
+
+            let selectedCourse =
+                document.getElementById("course").value;
+
+            if (selectedCourse === "") {
+                document.getElementById("result").innerHTML =
+                    "Please select a course.";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "You selected: " + selectedCourse;
+            }
+
+        }
+    </script>
+</body>
+</html>

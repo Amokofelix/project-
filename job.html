@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nairobi Job Finder</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Navigation */
+header {
+    background: #102c54;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #21c58e;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(120deg, #102c54, #176b87);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 30px;
+}
+
+.search-box {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    max-width: 850px;
+    margin: auto;
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.search-box input,
+.search-box select {
+    flex: 1;
+    min-width: 0;
+}
+
+button {
+    background: #21a77d;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #16815f;
+}
+
+/* Jobs section */
+main {
+    padding: 50px 7%;
+}
+
+main h2 {
+    color: #102c54;
+    font-size: 28px;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: #777;
+}
+
+.filters {
+    margin: 25px 0;
+    display: flex;
+    gap: 15px;
+}
+
+.job-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.job-card {
+    background: white;
+    padding: 23px;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid #21c58e;
+}
+
+.job-card h3 {
+    color: #102c54;
+    margin-bottom: 12px;
+}
+
+.job-card p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.category {
+    display: inline-block;
+    background: #e3f8ef;
+    color: #16815f;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.apply-btn {
+    display: inline-block;
+    background: #102c54;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 12px;
+}
+
+.save-btn {
+    background: #eee;
+    color: #333;
+    margin-top: 12px;
+    margin-left: 5px;
+}
+
+.no-jobs {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.about {
+    background: white;
+    padding: 50px 7%;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.7;
+}
+
+footer {
+    background: #102c54;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* Mobile responsiveness */
+@media(max-width: 700px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .search-box,
+    .filters {
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box select,
+    .search-box button,
+    .filters select {
+        width: 100%;
+    }
+
+    nav {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">Nairobi<span>Jobs</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#jobs">Find Jobs</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<!-- Hero section -->
+<section class="hero" id="home">
+
+    <h1>Find Your Dream Job in Nairobi</h1>
+
+    <p>Discover employment opportunities across Nairobi, Kenya.</p>
+
+    <div class="search-box">
+
+        <input type="text" id="searchInput"
+        placeholder="Enter job title or keyword">
+
+        <select id="locationFilter">
+            <option value="">All locations</option>
+            <option value="CBD">Nairobi CBD</option>
+            <option value="Westlands">Westlands</option>
+            <option value="Karen">Karen</option>
+            <option value="Kasarani">Kasarani</option>
+            <option value="Embakasi">Embakasi</option>
+            <option value="Remote">Remote/physical</option>
+        </select>
+
+        <button onclick="filterJobs()">Search Jobs</button>
+
+    </div>
+</section>
+
+<!-- Jobs section -->
+<main id="jobs">
+
+    <h2>Job opportunities available</h2>
+
+    <p class="subtitle">
+        Find jobs that match your skills and experience.
+    </p>
+
+    <div class="filters">
+
+        <select id="categoryFilter" onchange="filterJobs()">
+            <option value="">All Categories</option>
+            <option value="IT">Information Technology</option>
+            <option value="Teaching">Teaching</option>
+            <option value="Sales">Sales and Marketing</option>
+            <option value="Finance">Finance</option>
+            <option value="Customer Service">Customer Service</option>
+            <option value="Online">Online Jobs</option>
+        </select>
+
+        <select id="experienceFilter" onchange="filterJobs()">
+            <option value="">All Experience Levels</option>
+            <option value="Beginner">No Experience</option>
+            <option value="Entry Level">Entry Level</option>
+            <option value="Experienced">Experienced</option>
+        </select>
+
+    </div>
+
+    <p id="jobCount"></p>
+
+    <div class="job-container" id="jobList"></div>
+
+</main>
+
+<!-- About section -->
+<section class="about" id="about">
+
+    <h2>About Nairobi Jobs</h2>
+
+    <p>
+        Nairobi Jobs is a job search platform designed to connect
+        job seekers with employment opportunities in Nairobi and
+        across Kenya. The platform supports fresh graduates,
+        beginners, students and experienced professionals.
+    </p>
+
+</section>
+
+<footer>
+    <p>© 2026 Nairobi Job Finder. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Job information
+const jobs = [
+
+{
+    id: 1,
+    title: "Junior Web Developer",
+    company: "Tech Solutions Ltd",
+    location: "Westlands",
+    category: "IT",
+    experience: "Beginner",
+    salary: "KSh 25,000 - 40,000",
+    description: "Basic HTML, CSS and JavaScript skills required.",
+    link: "https://www.brightermonday.co.ke/"
+},
+
+{
+    id: 2,
+    title: "Customer Service Assistant",
+    company: "Nairobi Business Group",
+    location: "CBD",
+    category: "Customer Service",
+    experience: "Entry Level",
+    salary: "KSh 20,000 - 30,000",
+    description: "Assist customers and handle inquiries.",
+    link: "https://www.fuzu.com/kenya"
+},
+
+{
+    id: 3,
+    title: "Online Data Entry Clerk",
+    company: "Digital Services",
+    location: "Remote",
+    category: "Online",
+    experience: "Beginner",
+    salary: "Varies",
+    description: "Enter and organize digital information.",
+    link: "https://www.brightermonday.co.ke/"
+},
+
+{
+    id: 4,
+    title: "Computer Studies Teacher",
+    company: "Bright Future Academy",
+    location: "Kasarani",
+    category: "Teaching",
+    experience: "Entry Level",
+    salary: "KSh 25,000 - 35,000",
+    description: "Teach basic computer skills to students.",
+    link: "https://www.myjobmag.co.ke/"
+},
+
+{
+    id: 5,
+    title: "Sales Representative",
+    company: "Kenya Marketing Agency",
+    location: "Embakasi",
+    category: "Sales",
+    experience: "Beginner",
+    salary: "KSh 20,000 + Commission",
+    description: "Promote company products and services.",
+    link: "https://www.brightermonday.co.ke/"
+},
+
+{
+    id: 6,
+    title: "Accounts Assistant",
+    company: "Finance Experts",
+    location: "Karen",
+    category: "Finance",
+    experience: "Experienced",
+    salary: "KSh 40,000 - 55,000",
+    description: "Assist with financial records and reports.",
+    link: "https://www.myjobmag.co.ke/"
+}
+
+];
+
+// Get saved jobs
+function getSavedJobs() {
+    return JSON.parse(localStorage.getItem("savedJobs") || "[]");
+}
+
+// Display jobs
+function displayJobs(jobArray) {
+
+    const jobList = document.getElementById("jobList");
+
+    document.getElementById("jobCount").textContent =
+        jobArray.length + " job(s) found";
+
+    if (jobArray.length === 0) {
+        jobList.innerHTML =
+            '<div class="no-jobs">No jobs found. Try another search.</div>';
+        return;
+    }
+
+    jobList.innerHTML = jobArray.map(job => {
+
+        const saved = getSavedJobs().includes(job.id);
+
+        return `
+        <div class="job-card">
+
+            <h3>${job.title}</h3>
+
+            <p><strong>Company:</strong> ${job.company}</p>
+
+            <p><strong>Location:</strong> ${job.location}</p>
+
+            <p><strong>Salary:</strong> ${job.salary}</p>
+
+            <p><strong>Experience:</strong> ${job.experience}</p>
+
+            <span class="category">${job.category}</span>
+
+            <p>${job.description}</p>
+
+            <a href="${job.link}" target="_blank"
+               rel="noopener noreferrer" class="apply-btn">
+               Apply / Find Job
+            </a>
+
+            <button class="save-btn"
+                onclick="toggleSave(${job.id})">
+                ${saved ? "★ Saved" : "☆ Save Job"}
+            </button>
+
+        </div>
+        `;
+
+    }).join("");
+
+}
+
+// Filter jobs
+function filterJobs() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const location = document.getElementById("locationFilter").value;
+
+    const category = document.getElementById("categoryFilter").value;
+
+    const experience = document.getElementById("experienceFilter").value;
+
+    const filteredJobs = jobs.filter(job => {
+
+        const matchesSearch =
+            job.title.toLowerCase().includes(search) ||
+            job.company.toLowerCase().includes(search) ||
+            job.description.toLowerCase().includes(search);
+
+        const matchesLocation =
+            !location || job.location === location;
+
+        const matchesCategory =
+            !category || job.category === category;
+
+        const matchesExperience =
+            !experience || job.experience === experience;
+
+        return matchesSearch &&
+            matchesLocation &&
+            matchesCategory &&
+            matchesExperience;
+
+    });
+
+    displayJobs(filteredJobs);
+
+}
+
+// Save and remove jobs
+function toggleSave(id) {
+
+    let savedJobs = getSavedJobs();
+
+    if (savedJobs.includes(id)) {
+
+        savedJobs = savedJobs.filter(jobId => jobId !== id);
+
+    } else {
+
+        savedJobs.push(id);
+
+    }
+
+    localStorage.setItem("savedJobs", JSON.stringify(savedJobs));
+
+    filterJobs();
+
+}
+
+// Automatic search
+document.getElementById("searchInput")
+    .addEventListener("input", filterJobs);
+
+// Load jobs
+displayJobs(jobs);
+
+</script>
+
+</body>
+</html>
+ 

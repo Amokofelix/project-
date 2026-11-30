@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare - Patient Registration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #263445;
+}
+
+/* Navigation */
+header {
+    background: #075985;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(120deg, #075985, #0284c7);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    margin-bottom: 12px;
+}
+
+/* Main */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    color: #0284c7;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Buttons */
+button {
+    border: none;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 5px;
+    background: #0284c7;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #075985;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #991b1b;
+}
+
+/* Form */
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.form-container h2 {
+    margin-bottom: 10px;
+}
+
+.form-container > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+    outline-color: #0284c7;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group textarea {
+    height: 85px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Patient records */
+.records-container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#searchPatient {
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+    width: 280px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    display: none;
+}
+
+footer {
+    background: #075985;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 45px;
+}
+
+/* Responsive */
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .records-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #searchPatient {
+        width: 100%;
+    }
+
+    .container {
+        width: 94%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MediCare Hospital</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#registration">Register Patient</a>
+        <a href="#records">Patient Records</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Patient Registration System</h1>
+    <p>Register and manage hospital patient information.</p>
+</section>
+
+<main class="container">
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+
+        <div class="stat-card">
+            <h3>Total Patients</h3>
+            <p id="totalPatients">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Male Patients</h3>
+            <p id="malePatients">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Female Patients</h3>
+            <p id="femalePatients">0</p>
+        </div>
+
+    </section>
+
+    <!-- Registration Form -->
+    <section class="form-container" id="registration">
+
+        <h2>Patient Registration</h2>
+        <p>Fill in the patient's details below.</p>
+
+        <form id="patientForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName"
+                    placeholder="Enter patient name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone"
+                    placeholder="e.g. 0712345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email"
+                    placeholder="patient@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Emergency Contact</label>
+                    <input type="tel" id="emergency"
+                    placeholder="Emergency phone number" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Residential Address</label>
+                    <textarea id="address"
+                    placeholder="Enter residential address"
+                    required></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register Patient
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Patient Records -->
+    <section class="records-container" id="records">
+
+        <div class="records-header">
+            <h2>Registered Patients</h2>
+
+            <input type="text" id="searchPatient"
+            placeholder="Search by name or patient ID...">
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Full Name</th>
+                        <th>Gender</th>
+                        <th>Date of Birth</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable"></tbody>
+
+            </table>
+
+            <p class="empty" id="emptyMessage">
+                No patient records found.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 MediCare Hospital. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Get HTML elements
+const patientForm = document.getElementById("patientForm");
+const patientTable = document.getElementById("patientTable");
+const searchPatient = document.getElementById("searchPatient");
+
+// Load saved patient records
+let patients = [];
+
+try {
+    const savedPatients = localStorage.getItem("hospitalPatients");
+    const parsed = savedPatients ? JSON.parse(savedPatients) : [];
+    patients = Array.isArray(parsed) ? parsed : [];
+} catch (error) {
+    patients = [];
+}
+
+// Save patient records
+function savePatients() {
+    localStorage.setItem(
+        "hospitalPatients",
+        JSON.stringify(patients)
+    );
+}
+
+// Protect displayed text
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+// Generate patient ID
+function generatePatientID() {
+    return "PAT" + Date.now();
+}
+
+// Update dashboard
+function updateDashboard() {
+
+    document.getElementById("totalPatients").textContent =
+        patients.length;
+
+    document.getElementById("malePatients").textContent =
+        patients.filter(p => p.gender === "Male").length;
+
+    document.getElementById("femalePatients").textContent =
+        patients.filter(p => p.gender === "Female").length;
+}
+
+// Display patient records
+function displayPatients(list = patients) {
+
+    patientTable.innerHTML = "";
+
+    document.getElementById("emptyMessage").style.display =
+        list.length === 0 ? "block" : "none";
+
+    list.forEach(patient => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(patient.id)}</td>
+            <td>${escapeHTML(patient.name)}</td>
+            <td>${escapeHTML(patient.gender)}</td>
+            <td>${escapeHTML(patient.dob)}</td>
+            <td>${escapeHTML(patient.phone)}</td>
+
+            <td>
+                <button class="delete-btn"
+                data-id="${escapeHTML(patient.id)}">
+                    Delete
+                </button>
+            </td>
+        `;
+
+        patientTable.appendChild(row);
+    });
+
+    updateDashboard();
+}
+
+// Register patient
+patientForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newPatient = {
+
+        id: generatePatientID(),
+
+        name: document.getElementById("fullName").value.trim(),
+
+        gender: document.getElementById("gender").value,
+
+        dob: document.getElementById("dob").value,
+
+        phone: document.getElementById("phone").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        emergency: document.getElementById("emergency").value.trim(),
+
+        address: document.getElementById("address").value.trim()
+
+    };
+
+    if (newPatient.dob > new Date().toISOString().slice(0, 10)) {
+        alert("Date of birth cannot be in the future.");
+        return;
+    }
+
+    patients.push(newPatient);
+
+    savePatients();
+
+    displayPatients();
+
+    patientForm.reset();
+
+    alert(
+        "Patient registered successfully!\nPatient ID: " +
+        newPatient.id
+    );
+
+});
+
+// Search patients
+searchPatient.addEventListener("input", function() {
+
+    const searchTerm = searchPatient.value.toLowerCase().trim();
+
+    const filteredPatients = patients.filter(patient =>
+
+        patient.name.toLowerCase().includes(searchTerm) ||
+
+        patient.id.toLowerCase().includes(searchTerm) ||
+
+        patient.phone.toLowerCase().includes(searchTerm)
+
+    );
+
+    displayPatients(filteredPatients);
+
+});
+
+// Delete patient
+patientTable.addEventListener("click", function(event) {
+
+    const button = event.target.closest("button[data-id]");
+
+    if (!button) return;
+
+    const patientID = button.dataset.id;
+
+    const confirmation = confirm(
+        "Are you sure you want to delete this patient record?"
+    );
+
+    if (confirmation) {
+
+        patients = patients.filter(
+            patient => patient.id !== patientID
+        );
+
+        savePatients();
+
+        displayPatients();
+
+        alert("Patient record deleted successfully.");
+
+    }
+
+});
+
+// Initial display
+displayPatients();
+
+</script>
+
+</body>
+</html>
